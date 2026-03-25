@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: tess-render
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
