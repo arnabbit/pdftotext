@@ -1,11 +1,13 @@
 import os
 import tempfile
 from flask import Flask, request, Response
+from flask_cors import CORS
 import fitz  # PyMuPDF
 from pdf2image import convert_from_path
 import pytesseract
 
 app = Flask(__name__)
+CORS(app)
 
 def extract_page_text(doc, page_num, pdf_path):
     """Try direct text extraction first; fall back to OCR if empty."""
